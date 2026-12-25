@@ -2,13 +2,18 @@
 
 An interactive 3D visualization of the solar system built with **Three.js** and vanilla JavaScript — planets with NASA-style textures, motion trails, an asteroid belt, camera fly-to navigation, planet-specific ambient sounds, a top-down tactical minimap, a full search + keyboard-shortcut system, and a built-in space Q&A chatbot (offline knowledge base, no API keys).
 
+🔗 **Live Demo:** [solar-system-3d-one-wine.vercel.app](https://solar-system-3d-one-wine.vercel.app)
+
+![3D Solar System Explorer — desktop](screenshots/desktop.png)
+![3D Solar System Explorer — mobile](screenshots/mobile.png)
+
 ## Run it
 
 Textures load via `THREE.TextureLoader`, so use any static server (a plain double-click of `index.html` may block texture fetches):
 
 ```bash
-npm start          # runs: npx serve .
-# or
+npm start          # zero-dependency fixed-port static server (server.cjs)
+# or any other static server:
 npx serve .
 # or
 python -m http.server 8000
@@ -50,15 +55,17 @@ js/effects.js         # glow ring + shooting stars
 js/ui.js              # search, keyboard shortcuts, toast, screenshot, fullscreen
 chatbot.js            # Astro Bot: offline matcher over space_knowledge.json
 space_knowledge.json  # chatbot knowledge base
+server.cjs            # zero-dependency static server (fixed port, no-cache headers)
 style.css             # UI styling
 textures/             # planetary maps (Solar System Scope, CC-BY 4.0) — optimized to 1024px, ~1 MB total
+screenshots/          # desktop.png + mobile.png (captured from the live site)
 ```
 
-## Deploying (GitHub Pages)
+## Deploying
 
-1. Push this folder as a repo (or use GitHub Desktop — it's one folder).
-2. Repo **Settings → Pages → Deploy from branch → `main` / root**.
-3. Your URL: `https://<user>.github.io/<repo>/` — works as-is, no build step.
+**Vercel:** `vercel --prod` in this folder — it's static, no build step.
+
+**GitHub Pages:** push this folder as a repo, then **Settings → Pages → Deploy from branch → `main` / root**. Your URL will be `https://<user>.github.io/<repo>/` — works as-is, no build step.
 
 ## Credits
 
